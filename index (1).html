@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Koushik Sunkari | Software & VLSI Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #050505;
+      --neon-blue: #00d4ff;
+      --neon-purple: #8a2be2;
+    }
+    body {
+      background-color: var(--bg-dark);
+      color: #f3f4f6;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(0, 212, 255, 0.12), transparent 38%),
+        radial-gradient(circle at 85% 25%, rgba(138, 43, 226, 0.14), transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(0, 212, 255, 0.08), transparent 45%);
+      pointer-events: none;
+    }
+    .glass-card {
+      background: rgba(18, 18, 22, 0.65);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .glass-card-blue:hover {
+      border-color: rgba(0, 212, 255, 0.55);
+      box-shadow: 0 0 28px rgba(0, 212, 255, 0.18);
+      transform: translateY(-4px);
+    }
+    .glass-card-purple:hover {
+      border-color: rgba(138, 43, 226, 0.6);
+      box-shadow: 0 0 28px rgba(138, 43, 226, 0.22);
+      transform: translateY(-4px);
+    }
+    .gradient-text-blue {
+      background: linear-gradient(90deg, #00d4ff, #60a5fa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .gradient-text-purple {
+      background: linear-gradient(90deg, #a855f7, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .nav-btn.active {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+    .hidden-view {
+      display: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <div class="ambient-bg"></div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-black/70 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-5 py-4 flex flex-wrap items-center justify-between gap-4">
+      <button onclick="switchView('home')" class="font-display font-bold text-lg tracking-tight text-white hover:text-cyan-400 transition">
+        KOUSHIK<span class="text-cyan-400">.</span>
+      </button>
+      <nav class="flex items-center gap-2 text-sm">
+        <button id="btn-home" onclick="switchView('home')" class="nav-btn active px-3.5 py-1.5 rounded-full border border-transparent text-gray-300 hover:text-white transition">Home</button>
+        <button id="btn-software" onclick="switchView('software')" class="nav-btn px-3.5 py-1.5 rounded-full border border-transparent text-gray-300 hover:text-cyan-300 transition">Software</button>
+        <button id="btn-vlsi" onclick="switchView('vlsi')" class="nav-btn px-3.5 py-1.5 rounded-full border border-transparent text-gray-300 hover:text-purple-300 transition">VLSI &amp; Hardware</button>
+      </nav>
+      <div class="flex items-center gap-3 text-xs sm:text-sm">
+        <a href="https://github.com/Koushik-123456" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg border border-white/15 hover:border-white/40 text-gray-200 transition">GitHub</a>
+        <a href="https://www.linkedin.com/in/koushik-sunkari-08a218362" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 hover:bg-cyan-500/25 transition">LinkedIn</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-5 py-10">
+
+    <!-- HOME VIEW -->
+    <section id="view-home">
+      <div class="text-center max-w-3xl mx-auto mt-4 mb-12">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/5 text-xs text-gray-300 mb-5">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          B.Tech ECE (2024–2028) &bull; KL University, Hyderabad &bull; CGPA 8.77
+        </div>
+        <h1 class="text-4xl sm:text-6xl font-bold tracking-tight text-white mb-4">
+          Sunkari Koushik
+        </h1>
+        <p class="text-lg sm:text-xl text-gray-300 font-medium mb-4">
+          ECE Student &nbsp;|&nbsp; <span class="gradient-text-blue">Software Developer</span> &nbsp;|&nbsp; <span class="gradient-text-purple">VLSI Enthusiast</span>
+        </p>
+        <p class="text-gray-400 text-sm sm:text-base leading-relaxed">
+          Building reliable full-stack applications in Java, Python &amp; Web alongside RTL digital systems in Verilog HDL, SystemVerilog &amp; Xilinx Vivado. Choose a career path below to explore relevant projects, skills, and certifications.
+        </p>
+      </div>
+
+      <!-- Dual Path Gateway Cards -->
+      <div class="grid md:grid-cols-2 gap-6 mb-14">
+        <div onclick="switchView('software')" class="glass-card glass-card-blue rounded-2xl p-8 cursor-pointer flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-xs font-semibold uppercase tracking-wider text-cyan-400 mb-3">Career Track 01</span>
+            <h2 class="text-2xl font-bold text-white mb-3">Software Development</h2>
+            <p class="text-gray-400 text-sm leading-relaxed mb-6">
+              Java, Python, C, DSA, OOP, DBMS, HTML/CSS/JS, Flask &amp; Cloud. Featuring the live AI-Powered Athlete Assessment Platform.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span class="px-2.5 py-1 rounded-md bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 text-xs">Java</span>
+              <span class="px-2.5 py-1 rounded-md bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 text-xs">Python</span>
+              <span class="px-2.5 py-1 rounded-md bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 text-xs">DSA</span>
+              <span class="px-2.5 py-1 rounded-md bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 text-xs">AWS &amp; MongoDB</span>
+            </div>
+          </div>
+          <div class="text-cyan-400 font-semibold text-sm flex items-center gap-2">
+            Explore Software Path &rarr;
+          </div>
+        </div>
+
+        <div onclick="switchView('vlsi')" class="glass-card glass-card-purple rounded-2xl p-8 cursor-pointer flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-xs font-semibold uppercase tracking-wider text-purple-400 mb-3">Career Track 02</span>
+            <h2 class="text-2xl font-bold text-white mb-3">VLSI &amp; Hardware</h2>
+            <p class="text-gray-400 text-sm leading-relaxed mb-6">
+              Verilog HDL, SystemVerilog, RTL Design, FPGA Design Flow &amp; Functional Verification in Xilinx Vivado and LTspice.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span class="px-2.5 py-1 rounded-md bg-purple-500/10 border border-purple-500/20 text-purple-300 text-xs">Verilog HDL</span>
+              <span class="px-2.5 py-1 rounded-md bg-purple-500/10 border border-purple-500/20 text-purple-300 text-xs">SystemVerilog</span>
+              <span class="px-2.5 py-1 rounded-md bg-purple-500/10 border border-purple-500/20 text-purple-300 text-xs">Xilinx Vivado</span>
+              <span class="px-2.5 py-1 rounded-md bg-purple-500/10 border border-purple-500/20 text-purple-300 text-xs">FPGA &amp; SRAM</span>
+            </div>
+          </div>
+          <div class="text-purple-400 font-semibold text-sm flex items-center gap-2">
+            Explore VLSI &amp; Hardware Path &rarr;
+          </div>
+        </div>
+      </div>
+
+      <!-- Common Sections -->
+      <div class="grid md:grid-cols-2 gap-6 mb-10">
+        <div class="glass-card rounded-2xl p-6">
+          <h3 class="text-lg font-bold text-white mb-3">Education</h3>
+          <p class="text-white font-medium text-sm">B.Tech — Electronics and Communication Engineering</p>
+          <p class="text-gray-400 text-sm mt-1">KL Deemed to be University, Hyderabad, Telangana</p>
+          <p class="text-gray-400 text-sm mt-1">2024–2028 &bull; Specialization: VLSI &bull; <span class="text-emerald-400 font-semibold">CGPA: 8.77</span></p>
+        </div>
+        <div class="glass-card rounded-2xl p-6">
+          <h3 class="text-lg font-bold text-white mb-3">Certifications</h3>
+          <ul class="space-y-1.5 text-sm text-gray-300">
+            <li>&bull; AWS Certified Cloud Practitioner — Amazon Web Services</li>
+            <li>&bull; MongoDB Certified Associate Developer — MongoDB, Inc.</li>
+            <li>&bull; VLSI Design and Verification</li>
+            <li>&bull; Certified Advanced Automation Professional — Automation Anywhere</li>
+            <li>&bull; System Verilog and UVM — Taras Systems and Solutions</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOFTWARE VIEW -->
+    <section id="view-software" class="hidden-view">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-cyan-400">Software Development Track</span>
+          <h2 class="text-3xl font-bold text-white mt-1">Software Engineering Profile</h2>
+        </div>
+        <button onclick="switchView('vlsi')" class="px-4 py-2 rounded-lg border border-purple-500/40 bg-purple-500/10 text-purple-300 text-sm hover:bg-purple-500/20 transition">
+          Switch to VLSI &amp; Hardware &rarr;
+        </button>
+      </div>
+
+      <div class="glass-card rounded-2xl p-6 mb-8">
+        <h3 class="text-lg font-bold text-white mb-4">Technical Skills</h3>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+          <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+            <p class="text-cyan-400 font-semibold mb-1">Languages</p>
+            <p class="text-gray-300">Java, Python, C</p>
+          </div>
+          <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+            <p class="text-cyan-400 font-semibold mb-1">Core CS</p>
+            <p class="text-gray-300">DSA, OOP, DBMS</p>
+          </div>
+          <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+            <p class="text-cyan-400 font-semibold mb-1">Web Dev</p>
+            <p class="text-gray-300">HTML, CSS, JavaScript, Flask</p>
+          </div>
+          <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+            <p class="text-cyan-400 font-semibold mb-1">Cloud &amp; DB</p>
+            <p class="text-gray-300">AWS, MongoDB</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="text-xl font-bold text-white mb-4">Featured Software Projects</h3>
+      <div class="grid md:grid-cols-2 gap-6 mb-8">
+        <div class="glass-card glass-card-blue rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <h4 class="text-lg font-bold text-white mb-2">AI-Powered Athlete Assessment Platform</h4>
+            <p class="text-gray-400 text-sm leading-relaxed mb-4">
+              Full-stack web platform for evaluating athlete performance metrics and fitness assessments with a clean, responsive dashboard deployed on Vercel.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <a href="https://athletics-sigma.vercel.app" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-cyan-500 text-black font-semibold text-xs hover:bg-cyan-400 transition">
+              Open Live Demo &#8599;
+            </a>
+            <a href="https://github.com/Koushik-123456" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg border border-white/20 text-gray-200 text-xs hover:border-white/40 transition">
+              GitHub Profile
+            </a>
+          </div>
+        </div>
+
+        <div class="glass-card glass-card-blue rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <h4 class="text-lg font-bold text-white mb-2">Personal Dual-Track Portfolio</h4>
+            <p class="text-gray-400 text-sm leading-relaxed mb-4">
+              Responsive single-page portfolio uniting both Software Engineering and VLSI/Hardware career paths with interactive navigation and modern glassmorphism UI.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <a href="https://github.com/Koushik-123456" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg border border-cyan-400/40 text-cyan-300 text-xs hover:bg-cyan-500/10 transition">
+              View on GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VLSI VIEW -->
+    <section id="view-vlsi" class="hidden-view">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-purple-400">VLSI &amp; Hardware Track</span>
+          <h2 class="text-3xl font-bold text-white mt-1">RTL Design &amp; Verification Profile</h2>
+        </div>
+        <button onclick="switchView('software')" class="px-4 py-2 rounded-lg border border-cyan-500/40 bg-cyan-500/10 text-cyan-300 text-sm hover:bg-cyan-500/20 transition">
+          Switch to Software Path &rarr;
+        </button>
+      </div>
+
+      <div class="glass-card rounded-2xl p-6 mb-8">
+        <h3 class="text-lg font-bold text-white mb-4">VLSI Technical Skills</h3>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
+          <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+            <p class="text-purple-400 font-semibold mb-1">HDLs</p>
+            <p class="text-gray-300">Verilog HDL, SystemVerilog</p>
+          </div>
+          <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+            <p class="text-purple-400 font-semibold mb-1">Digital Design</p>
+            <p class="text-gray-300">FSM, Counters, Mux, Flip-Flops, Combinational &amp; Sequential Logic</p>
+          </div>
+          <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+            <p class="text-purple-400 font-semibold mb-1">ASIC, FPGA &amp; Tools</p>
+            <p class="text-gray-300">RTL Design, FPGA Design Flow, Testbenches, Xilinx Vivado, LTspice</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="text-xl font-bold text-white mb-4">Featured VLSI &amp; Hardware Projects</h3>
+      <div class="grid md:grid-cols-2 gap-6 mb-8">
+        <div class="glass-card glass-card-purple rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <h4 class="text-lg font-bold text-white mb-2">FPGA Logic Block Design &amp; Verification</h4>
+            <p class="text-gray-400 text-sm leading-relaxed mb-4">
+              Designed and simulated a configurable logic block using Verilog HDL in Xilinx Vivado. Built testbenches, verified functional correctness via waveforms, and reviewed timing summary characteristics.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <a href="https://github.com/Koushik-123456/FPGA-HDL" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-purple-600 text-white font-semibold text-xs hover:bg-purple-500 transition">
+              View Repo on GitHub &#8599;
+            </a>
+          </div>
+        </div>
+
+        <div class="glass-card glass-card-purple rounded-2xl p-6">
+          <h4 class="text-lg font-bold text-white mb-2">UART Transmitter &amp; Receiver (Verilog HDL)</h4>
+          <p class="text-gray-400 text-sm leading-relaxed">
+            Designed UART Tx and Rx modules for serial communication with start-bit, data-bit, and stop-bit handling and baud-rate timing control. Verified transmission and reception using testbench waveforms.
+          </p>
+        </div>
+
+        <div class="glass-card glass-card-purple rounded-2xl p-6">
+          <h4 class="text-lg font-bold text-white mb-2">Synchronous FIFO Design &amp; Verification</h4>
+          <p class="text-gray-400 text-sm leading-relaxed">
+            Designed a synchronous FIFO with memory storage, read/write pointers, control logic, and full/empty flag generation. Verified normal and boundary conditions via simulation waveforms.
+          </p>
+        </div>
+
+        <div class="glass-card glass-card-purple rounded-2xl p-6">
+          <h4 class="text-lg font-bold text-white mb-2">16-bit SRAM Design Using Verilog</h4>
+          <p class="text-gray-400 text-sm leading-relaxed">
+            Modeled a 16-bit static RAM (SRAM) in Verilog HDL with address-based memory locations, read/write control signals, and Vivado waveform verification for stored-data retrieval.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 py-6 mt-8">
+    <div class="max-w-6xl mx-auto px-5 flex flex-wrap items-center justify-between gap-4 text-sm text-gray-400">
+      <div>
+        <span class="text-white font-semibold">Sunkari Koushik</span> &bull; Hyderabad, Telangana
+      </div>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="tel:+919704509025" class="hover:text-white transition">+91 9704509025</a>
+        <a href="mailto:sunkarikoushik2@gmail.com" class="hover:text-white transition">sunkarikoushik2@gmail.com</a>
+        <a href="https://github.com/Koushik-123456" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">GitHub</a>
+        <a href="https://www.linkedin.com/in/koushik-sunkari-08a218362" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function switchView(viewName) {
+      ['home', 'software', 'vlsi'].forEach(v => {
+        document.getElementById('view-' + v).classList.toggle('hidden-view', v !== viewName);
+        document.getElementById('btn-' + v).classList.toggle('active', v === viewName);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
